@@ -16,6 +16,7 @@ Attributes
 
    tilelang.backend.module.BackendCallback
    tilelang.backend.module.TargetPredicate
+   tilelang.backend.module.ToolchainStamp
 
 
 Classes
@@ -44,6 +45,8 @@ Module Contents
 .. py:data:: BackendCallback
 
 .. py:data:: TargetPredicate
+
+.. py:data:: ToolchainStamp
 
 .. py:class:: BackendModule
 
@@ -86,6 +89,12 @@ Module Contents
 
    .. py:attribute:: callbacks
       :type:  collections.abc.Mapping[str, BackendCallback]
+
+
+   .. py:attribute:: toolchain_stamp
+      :type:  ToolchainStamp | None
+      :value: None
+
 
 
    .. py:method:: __post_init__()
@@ -136,6 +145,12 @@ Module Contents
    .. py:method:: preprocess_host_codegen(mod, target_host, target)
 
       Apply backend hooks before host code generation.
+
+
+
+   .. py:method:: get_toolchain_stamp(execution_backend, pass_configs)
+
+      Return the active toolchain identity for cache keys, when declared.
 
 
 
@@ -203,6 +218,12 @@ Module Contents
    .. py:method:: codegen_host(mod)
 
       Generate host code for the resolved host target.
+
+
+
+   .. py:method:: toolchain_stamp(pass_configs = None)
+
+      Return the active toolchain identity for cache keys, when declared.
 
 
 

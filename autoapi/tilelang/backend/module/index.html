@@ -860,6 +860,9 @@
 <tr class="row-even"><td><p><a class="reference internal" href="#tilelang.backend.module.TargetPredicate" title="tilelang.backend.module.TargetPredicate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TargetPredicate</span></code></a></p></td>
 <td><p></p></td>
 </tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#tilelang.backend.module.ToolchainStamp" title="tilelang.backend.module.ToolchainStamp"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ToolchainStamp</span></code></a></p></td>
+<td><p></p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -912,6 +915,11 @@
 <span class="sig-prename descclassname"><span class="pre">tilelang.backend.module.</span></span><span class="sig-name descname"><span class="pre">TargetPredicate</span></span><a class="headerlink" href="#tilelang.backend.module.TargetPredicate" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
+<dl class="py data">
+<dt class="sig sig-object py" id="tilelang.backend.module.ToolchainStamp">
+<span class="sig-prename descclassname"><span class="pre">tilelang.backend.module.</span></span><span class="sig-name descname"><span class="pre">ToolchainStamp</span></span><a class="headerlink" href="#tilelang.backend.module.ToolchainStamp" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
 <dl class="py class">
 <dt class="sig sig-object py" id="tilelang.backend.module.BackendModule">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tilelang.backend.module.</span></span><span class="sig-name descname"><span class="pre">BackendModule</span></span><a class="headerlink" href="#tilelang.backend.module.BackendModule" title="Link to this definition">¶</a></dt>
@@ -959,6 +967,11 @@
 <dl class="py attribute">
 <dt class="sig sig-object py" id="tilelang.backend.module.BackendModule.callbacks">
 <span class="sig-name descname"><span class="pre">callbacks</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">collections.abc.Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">BackendCallback</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#tilelang.backend.module.BackendModule.callbacks" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tilelang.backend.module.BackendModule.toolchain_stamp">
+<span class="sig-name descname"><span class="pre">toolchain_stamp</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ToolchainStamp</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#tilelang.backend.module.BackendModule.toolchain_stamp" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -1093,6 +1106,23 @@
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p>tvm.IRModule</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tilelang.backend.module.BackendModule.get_toolchain_stamp">
+<span class="sig-name descname"><span class="pre">get_toolchain_stamp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">execution_backend</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pass_configs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#tilelang.backend.module.BackendModule.get_toolchain_stamp" title="Link to this definition">¶</a></dt>
+<dd><p>Return the active toolchain identity for cache keys, when declared.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>execution_backend</strong> (<em>str</em>)</p></li>
+<li><p><strong>pass_configs</strong> (<em>collections.abc.Mapping</em><em>[</em><em>str</em><em>, </em><em>object</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict[str, str] | None</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1237,6 +1267,20 @@
 </dl>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="tilelang.backend.module.BackendContext.toolchain_stamp">
+<span class="sig-name descname"><span class="pre">toolchain_stamp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pass_configs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#tilelang.backend.module.BackendContext.toolchain_stamp" title="Link to this definition">¶</a></dt>
+<dd><p>Return the active toolchain identity for cache keys, when declared.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>pass_configs</strong> (<em>collections.abc.Mapping</em><em>[</em><em>str</em><em>, </em><em>object</em><em>] </em><em>| </em><em>None</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict[str, str] | None</p>
+</dd>
+</dl>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py function">
@@ -1361,6 +1405,7 @@
 <li><a class="reference internal" href="#module-contents">Module Contents</a><ul>
 <li><a class="reference internal" href="#tilelang.backend.module.BackendCallback"><code class="docutils literal notranslate"><span class="pre">BackendCallback</span></code></a></li>
 <li><a class="reference internal" href="#tilelang.backend.module.TargetPredicate"><code class="docutils literal notranslate"><span class="pre">TargetPredicate</span></code></a></li>
+<li><a class="reference internal" href="#tilelang.backend.module.ToolchainStamp"><code class="docutils literal notranslate"><span class="pre">ToolchainStamp</span></code></a></li>
 <li><a class="reference internal" href="#tilelang.backend.module.BackendModule"><code class="docutils literal notranslate"><span class="pre">BackendModule</span></code></a><ul>
 <li><a class="reference internal" href="#tilelang.backend.module.BackendModule.name"><code class="docutils literal notranslate"><span class="pre">BackendModule.name</span></code></a></li>
 <li><a class="reference internal" href="#tilelang.backend.module.BackendModule.target_kinds"><code class="docutils literal notranslate"><span class="pre">BackendModule.target_kinds</span></code></a></li>
@@ -1371,6 +1416,7 @@
 <li><a class="reference internal" href="#tilelang.backend.module.BackendModule.host_codegens"><code class="docutils literal notranslate"><span class="pre">BackendModule.host_codegens</span></code></a></li>
 <li><a class="reference internal" href="#tilelang.backend.module.BackendModule.host_codegen_hooks"><code class="docutils literal notranslate"><span class="pre">BackendModule.host_codegen_hooks</span></code></a></li>
 <li><a class="reference internal" href="#tilelang.backend.module.BackendModule.callbacks"><code class="docutils literal notranslate"><span class="pre">BackendModule.callbacks</span></code></a></li>
+<li><a class="reference internal" href="#tilelang.backend.module.BackendModule.toolchain_stamp"><code class="docutils literal notranslate"><span class="pre">BackendModule.toolchain_stamp</span></code></a></li>
 <li><a class="reference internal" href="#tilelang.backend.module.BackendModule.__post_init__"><code class="docutils literal notranslate"><span class="pre">BackendModule.__post_init__()</span></code></a></li>
 <li><a class="reference internal" href="#tilelang.backend.module.BackendModule.matches"><code class="docutils literal notranslate"><span class="pre">BackendModule.matches()</span></code></a></li>
 <li><a class="reference internal" href="#tilelang.backend.module.BackendModule.get_pipeline"><code class="docutils literal notranslate"><span class="pre">BackendModule.get_pipeline()</span></code></a></li>
@@ -1380,6 +1426,7 @@
 <li><a class="reference internal" href="#tilelang.backend.module.BackendModule.get_host_codegen"><code class="docutils literal notranslate"><span class="pre">BackendModule.get_host_codegen()</span></code></a></li>
 <li><a class="reference internal" href="#tilelang.backend.module.BackendModule.codegen_host"><code class="docutils literal notranslate"><span class="pre">BackendModule.codegen_host()</span></code></a></li>
 <li><a class="reference internal" href="#tilelang.backend.module.BackendModule.preprocess_host_codegen"><code class="docutils literal notranslate"><span class="pre">BackendModule.preprocess_host_codegen()</span></code></a></li>
+<li><a class="reference internal" href="#tilelang.backend.module.BackendModule.get_toolchain_stamp"><code class="docutils literal notranslate"><span class="pre">BackendModule.get_toolchain_stamp()</span></code></a></li>
 <li><a class="reference internal" href="#tilelang.backend.module.BackendModule.allowed_execution_backends"><code class="docutils literal notranslate"><span class="pre">BackendModule.allowed_execution_backends()</span></code></a></li>
 <li><a class="reference internal" href="#tilelang.backend.module.BackendModule.resolve_execution_backend"><code class="docutils literal notranslate"><span class="pre">BackendModule.resolve_execution_backend()</span></code></a></li>
 </ul>
@@ -1395,6 +1442,7 @@
 <li><a class="reference internal" href="#tilelang.backend.module.BackendContext.codegen_device"><code class="docutils literal notranslate"><span class="pre">BackendContext.codegen_device()</span></code></a></li>
 <li><a class="reference internal" href="#tilelang.backend.module.BackendContext.preprocess_host_codegen"><code class="docutils literal notranslate"><span class="pre">BackendContext.preprocess_host_codegen()</span></code></a></li>
 <li><a class="reference internal" href="#tilelang.backend.module.BackendContext.codegen_host"><code class="docutils literal notranslate"><span class="pre">BackendContext.codegen_host()</span></code></a></li>
+<li><a class="reference internal" href="#tilelang.backend.module.BackendContext.toolchain_stamp"><code class="docutils literal notranslate"><span class="pre">BackendContext.toolchain_stamp()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#tilelang.backend.module.register_backend"><code class="docutils literal notranslate"><span class="pre">register_backend()</span></code></a></li>

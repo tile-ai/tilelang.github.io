@@ -992,12 +992,14 @@ spilling.</p>
         <span class="o">...</span>
 </pre></div>
 </div>
-<p>Currently supported by the CUDA Cython and TVM-FFI launchers. Annotated
+<p>Supported by the CUDA and Ascend Cython and TVM-FFI launchers. Annotated
 buffers must be supplied explicitly as CPU tensors with registered/mapped
-storage (for example, PyTorch tensors allocated with <code class="docutils literal notranslate"><span class="pre">pin_memory=True</span></code>).
+storage. On Ascend, <code class="docutils literal notranslate"><span class="pre">pin_memory=True</span></code> additionally requires host mapping,
+e.g. <code class="docutils literal notranslate"><span class="pre">PYTORCH_NPU_ALLOC_CONF=pinned_mem_register:True</span></code> before torch_npu
+initialization, or explicit registration with the runtime.
 Other tensor checks remain enabled. This annotation does not allocate,
 register, copy, or synchronize memory. The caller must keep the storage
-and mapping alive until GPU work completes, and throughout graph replay,
+and mapping alive until device work completes, and throughout graph replay,
 and synchronize before accessing or reusing that storage on the CPU.</p>
 <p>The contract applies to the whole function, even when this declaration is
 inside a kernel block. Repeated declarations are merged.</p>
