@@ -19,12 +19,10 @@ Functions
    tilelang.contrib.bisheng.get_cann_home
    tilelang.contrib.bisheng.get_cann_version
    tilelang.contrib.bisheng.toolchain_stamp
-   tilelang.contrib.bisheng.find_ld_lld_path
    tilelang.contrib.bisheng.normalize_options
    tilelang.contrib.bisheng.get_npu_arch
    tilelang.contrib.bisheng.get_target_npu_arch
    tilelang.contrib.bisheng.get_bisheng_compile_options
-   tilelang.contrib.bisheng.get_aibin_linker_options
    tilelang.contrib.bisheng.compile_ascend
 
 
@@ -64,11 +62,6 @@ Module Contents
    Identity of the active AscendC toolchain for cache keys.
 
 
-.. py:function:: find_ld_lld_path()
-
-   Find the CCE-capable ``ld.lld`` shipped with the Ascend toolkit.
-
-
 .. py:function:: normalize_options(options)
 
    Normalize shell-like compiler options into individual argv tokens.
@@ -89,21 +82,12 @@ Module Contents
    Return common Bisheng options shared by tvm-ffi and Cython paths.
 
 
-.. py:function:: get_aibin_linker_options()
-
-   Return options used to turn relocatable CCE code into executable ELF.
-
-
-.. py:function:: compile_ascend(code, target_format='o', npu_arch=None, options=None, path_target=None, verbose=False)
+.. py:function:: compile_ascend(code, npu_arch=None, options=None, path_target=None, verbose=False)
 
    Compile Ascend source code with the bisheng compiler.
 
    :param code: The Ascend kernel source code.
    :type code: str
-   :param target_format: Output format: ``"o"`` for a relocatable host object, ``"so"`` for a
-                         host shared library, or ``"aibin"`` for an executable CCE ELF suitable
-                         for ``aclrtBinaryLoadFromData``.
-   :type target_format: str
    :param npu_arch: NPU architecture string passed via ``--npu-arch=<arch>`` (e.g.
                     ``"dav-3510"``).  If *None*, ``ASCEND_NPU_ARCH`` env-var is used.
    :type npu_arch: str, optional
