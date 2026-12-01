@@ -1082,9 +1082,6 @@ cmake<span class="w"> </span>--build<span class="w"> </span>/tmp/build-gtest<spa
 cp<span class="w"> </span>-v<span class="w"> </span>/tmp/build-gtest/lib/*.a<span class="w"> </span>/usr/lib/x86_64-linux-gnu/
 rm<span class="w"> </span>-rf<span class="w"> </span>/tmp/build-gtest
 
-<span class="c1"># Keep setuptools &lt; 80 (compat with some base images)</span>
-pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span><span class="s2">"setuptools&gt;=77.0.3,&lt;80"</span><span class="w"> </span>wheel<span class="w"> </span>cmake<span class="w"> </span>ninja<span class="w"> </span>scikit-build-core
-
 <span class="c1"># Locate ROCm llvm-config (install LLVM 18 if missing)</span>
 <span class="nv">LLVM_CONFIG_PATH</span><span class="o">=</span><span class="s2">""</span>
 <span class="k">for</span><span class="w"> </span>p<span class="w"> </span><span class="k">in</span><span class="w"> </span>/opt/rocm/llvm/bin/llvm-config<span class="w"> </span>/opt/rocm/llvm-*/bin/llvm-config<span class="w"> </span>/opt/rocm-*/llvm*/bin/llvm-config<span class="p">;</span><span class="w"> </span><span class="k">do</span>
@@ -1104,13 +1101,17 @@ pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="
 <span class="nb">export</span><span class="w"> </span><span class="nv">LLVM_CONFIG</span><span class="o">=</span><span class="s2">"</span><span class="nv">$LLVM_CONFIG_PATH</span><span class="s2">"</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>dirname<span class="w"> </span><span class="s2">"</span><span class="nv">$LLVM_CONFIG</span><span class="s2">"</span><span class="k">)</span><span class="s2">:/usr/local/bin:</span><span class="si">${</span><span class="nv">PATH</span><span class="si">}</span><span class="s2">"</span>
 
+<span class="c1"># Keep setuptools &lt; 80 (compat with some base images)</span>
+pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span><span class="s2">"setuptools&gt;=77.0.3,&lt;80"</span><span class="w"> </span>wheel<span class="w"> </span>cmake<span class="w"> </span>ninja<span class="w"> </span>scikit-build-core
+
 <span class="c1"># Optional shim for tools that expect llvm-config-16</span>
 mkdir<span class="w"> </span>-p<span class="w"> </span>/usr/local/bin
 <span class="nb">printf</span><span class="w"> </span><span class="s2">"#!/usr/bin/env bash\nexec \"%s\" \"\$@\"\n"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$LLVM_CONFIG_PATH</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span>/usr/local/bin/llvm-config-16
 chmod<span class="w"> </span>+x<span class="w"> </span>/usr/local/bin/llvm-config-16
 
-<span class="c1"># TVM Python bits need Cython (for system Python used by the build)</span>
-pip<span class="w"> </span>install<span class="w"> </span>--no-cache-dir<span class="w"> </span><span class="s2">"cython&gt;=0.29.36,&lt;3.0"</span>
+<span class="c1"># Install TileLang's Python build requirements before disabling build isolation.</span>
+pip<span class="w"> </span>install<span class="w"> </span>--no-cache-dir<span class="w"> </span><span class="s2">"cython&gt;=3.1.0"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"z3-solver&gt;=4.13.0,&lt;4.15.5"</span><span class="w"> </span><span class="s2">"patchelf&gt;=0.17.2"</span>
 
 <span class="c1"># Clone + build TileLang (ROCm)</span>
 <span class="c1"># Default location: /opt/tilelang (adjust if you prefer a different path).</span>
@@ -1125,7 +1126,7 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
 
 <span class="c1"># Manually install required runtime deps when using --no-deps.</span>
 <span class="c1"># Note: skip torch-c-dlpack-ext on ROCm (its wheel expects CUDA libs).</span>
-pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"apache-tvm-ffi&gt;=0.1.11,&lt;0.1.13"</span><span class="w"> </span><span class="s2">"z3-solver&gt;=4.13.0"</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"apache-tvm-ffi&gt;=0.1.11,&lt;0.1.13"</span>
 <span class="c1"># If you already installed torch-c-dlpack-ext and hit `libtorch_cuda.so` errors:</span>
 <span class="c1"># pip uninstall -y torch-c-dlpack-ext</span>
 
